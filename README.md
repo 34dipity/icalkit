@@ -26,6 +26,13 @@ fn print_event_ids(bytes: &[u8]) -> Result<(), icalkit::Error> {
 
 [Read the documentation](docs/README.md).
 
+## Contact
+
+Report bugs and request features in [GitHub Issues](https://github.com/P4suta/icalkit/issues).
+Ask usage questions in [GitHub Discussions](https://github.com/P4suta/icalkit/discussions).
+For private inquiries or questions about more than one project, email [hi@yasunobu.dev](mailto:hi@yasunobu.dev).
+Follow the [security policy](SECURITY.md) to report a vulnerability.
+
 ## License
 
 Licensed under the [Apache License, Version 2.0](LICENSE-APACHE) or the [Massachusetts Institute of Technology (MIT) license](LICENSE-MIT), at your option.

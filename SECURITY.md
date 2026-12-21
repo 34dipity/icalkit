@@ -2,67 +2,51 @@
 
 ## Scope
 
-Calendar data is untrusted input that arrives by design: an `.ics` attachment in an email
-from a stranger, a `REPORT` response from a server the user does not control, an iTIP
-message inviting the user to a meeting. Callers embed this in mail clients and servers.
+Calendar data is untrusted input that arrives by design: an `.ics` attachment in an email from a stranger, a `REPORT` response from a server the user does not control, an iTIP message inviting the user to a meeting.
+Callers embed this in mail clients and servers.
 
 In scope:
 
-- A panic, hang, or unbounded allocation on any input. A recurrence rule that exhausts the
-  candidate budget must report that, not spin
-  ([ADR 0002](docs/adr/0002-bounded-lazy-recurrence.md)); a bypass of an injected limit is
-  a vulnerability
-- **Scheduling authorization failures.** An attendee changing an event's time through a
-  `REPLY`, a `REPLY` from an address not on the attendee list being accepted, or a stale
-  `SEQUENCE` overwriting a newer version. These are the positions where calendaring
-  implementations have historically been exploited
-  ([ADR 0005](docs/adr/0005-scheduling-apart-from-the-model.md))
+- A panic, hang, or unbounded allocation on any input.
+  A recurrence rule that exhausts the candidate budget must report that, not spin ([ADR 0002](docs/adr/0002-bounded-lazy-recurrence.md)); a bypass of an injected limit is a vulnerability
+- **Scheduling authorization failures.** An attendee changing an event's time through a `REPLY`, a `REPLY` from an address not on the attendee list being accepted, or a stale `SEQUENCE` overwriting a newer version.
+  These are the positions where calendaring implementations have historically been exploited ([ADR 0005](docs/adr/0005-scheduling-apart-from-the-model.md))
 - XML external entity or entity expansion handling in the CalDAV layer
-- Data loss on round trip that a caller could not detect — silently dropping a property is
-  a correctness bug, but silently dropping an `ATTENDEE` is closer to a security one
+- Data loss on round trip that a caller could not detect — silently dropping a property is a correctness bug, but silently dropping an `ATTENDEE` is closer to a security one
 
 Out of scope:
 
-- Accepting a calendar that violates RFC 5545. Real calendars do, constantly, and rejecting
-  them is not a security posture ([ADR 0001](docs/adr/0001-lossless-round-trip.md))
-- A time zone answer you disagree with when the embedded `VTIMEZONE` and IANA differ. Both
-  are reported; choosing between them is the caller's
-  ([ADR 0003](docs/adr/0003-caller-supplied-time-zones.md))
+- Accepting a calendar that violates RFC 5545.
+  Real calendars do, constantly, and rejecting them is not a security posture ([ADR 0001](docs/adr/0001-lossless-round-trip.md))
+- A time zone answer you disagree with when the embedded `VTIMEZONE` and IANA differ.
+  Both are reported; choosing between them is the caller's ([ADR 0003](docs/adr/0003-caller-supplied-time-zones.md))
 
 ## What the scheduling gate proves, and what it does not
 
-The bullet above says authorization failures are in scope. M3 shipped the gate, so this
-section states what that sentence can honestly claim — a report is worth filing against these
-guarantees and not against the ones nobody made.
+The bullet above says authorization failures are in scope.
+M3 shipped the gate, so this section states what that sentence can honestly claim — a report is worth filing against these guarantees and not against the ones nobody made.
 
 **It never authenticates a sender.** `evaluate_message` judges the actor *the caller supplies*.
-Establishing that the actor really sent the message is the transport's job: an authenticated
-CalDAV session, or an authenticated mail envelope. `Message::read_imip` checks the RFC 6047
-`Content-Type` media type, charset declaration, and method agreement with the calendar body; it
-does not authenticate `From` or turn it into an `Actor`. Handing the scheduling gate an address
-taken from a `From:` header nobody verified reproduces the whole of the classic forged invitation,
+Establishing that the actor really sent the message is the transport's job: an authenticated CalDAV session, or an authenticated mail envelope.
+`Message::read_imip` checks the RFC 6047 `Content-Type` media type, charset declaration, and method agreement with the calendar body; it does not authenticate `From` or turn it into an `Actor`.
+Handing the scheduling gate an address taken from a `From:` header nobody verified reproduces the whole of the classic forged invitation,
 and no gate here can see that caller's code.
 
-**The iMIP body passed to icalkit must already be transfer-decoded.** The mail implementation must
-remove Content-Transfer-Encoding before calling `Message::read_imip`. Passing the base64 or
-quoted-printable wire spelling can make an all-ASCII wrapper appear consistent with an absent
-charset while hiding non-ASCII decoded content. The strict calendar parser may reject such input,
+**The iMIP body passed to icalkit must already be transfer-decoded.** The mail implementation must remove Content-Transfer-Encoding before calling `Message::read_imip`.
+Passing the base64 or quoted-printable wire spelling can make an all-ASCII wrapper appear consistent with an absent charset while hiding non-ASCII decoded content.
+The strict calendar parser may reject such input,
 but that is not a substitute for performing the transport decode at the MIME boundary.
 
-**What it compares the actor against depends on whether the caller holds the component.** When
-it does, the actor is looked up in the caller's own copy — the `ORGANIZER` line a recipient
-already has is the one statement about who runs this meeting that the sender did not write.
-RFC 5546 lets exactly two methods act on nothing: `PUBLISH` and `REQUEST`, which exist to arrive
-first. For those the actor is looked up in the message, so the gate proves the actor is a party
-*the message names* and nothing more. A first invitation is therefore exactly as trustworthy as
-the transport that delivered it. Every later message about the same identity is held against
-what the caller already has.
+**What it compares the actor against depends on whether the caller holds the component.** When it does, the actor is looked up in the caller's own copy — the `ORGANIZER` line a recipient already has is the one statement about who runs this meeting that the sender did not write.
+RFC 5546 lets exactly two methods act on nothing: `PUBLISH` and `REQUEST`, which exist to arrive first.
+For those the actor is looked up in the message, so the gate proves the actor is a party *the message names* and nothing more.
+A first invitation is therefore exactly as trustworthy as the transport that delivered it.
+Every later message about the same identity is held against what the caller already has.
 
-**It proves no storage freshness.** `AuthorizedChange` borrows the exact `Message` and `Calendar`
-that were reviewed and is consumed by `apply`, so the capability cannot be encoded, stored, or
-replayed. What no Rust lifetime can see is that the borrowed calendar is a snapshot read minutes
-ago. The caller must bind that snapshot to an `icalkit::caldav::Revision` and use the resulting
-strong `If-Match` or `If-None-Match` condition when writing. A failed precondition means reread,
+**It proves no storage freshness.** `AuthorizedChange` borrows the exact `Message` and `Calendar` that were reviewed and is consumed by `apply`, so the capability cannot be encoded, stored, or replayed.
+What no Rust lifetime can see is that the borrowed calendar is a snapshot read minutes ago.
+The caller must bind that snapshot to an `icalkit::caldav::Revision` and use the resulting strong `If-Match` or `If-None-Match` condition when writing.
+A failed precondition means reread,
 review, and authorize again; applying the old result after a racing organizer update is unsafe.
 `Revision` rejects weak entity tags because they cannot protect a state-changing write.
 

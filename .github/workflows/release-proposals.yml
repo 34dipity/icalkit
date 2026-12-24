@@ -19,7 +19,7 @@ concurrency:
 jobs:
   proposal:
     name: Draft the icalkit release proposal
-    if: ${{ github.repository == 'P4suta/icalkit' && github.ref == 'refs/heads/main' && vars.RELEASE_PLZ_PROPOSALS == 'enabled' }}
+    if: ${{ github.repository_id == '1334827262' && github.ref == 'refs/heads/main' && vars.RELEASE_PLZ_PROPOSALS == 'enabled' }}
     runs-on: ubuntu-26.04
     timeout-minutes: 20
     environment: release-proposals

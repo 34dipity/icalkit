@@ -44,7 +44,7 @@ jobs:
           REVISION: ${{ inputs.revision }}
           RELEASE_VERSION: ${{ inputs.release_version }}
         run: |
-          test "$GITHUB_REPOSITORY" = P4suta/icalkit
+          test "$GITHUB_REPOSITORY_ID" = 1334827262
           test "$GITHUB_REF" = refs/heads/main
           test "$REF_PROTECTED" = true
           case "$OPERATION" in

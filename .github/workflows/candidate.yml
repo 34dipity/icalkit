@@ -211,7 +211,7 @@ jobs:
           install_args: rust just cargo-binstall cargo:kani-verifier
       - run: mise x -- cargo run --quiet --locked -p xtask -- candidate-revision "$CANDIDATE_REVISION"
       - run: mise x -- cargo kani setup
-      - uses: P4suta/project-template/.github/actions/ci-policy@ee6265bd944c53097191f97dcb7a6ac678794b43
+      - uses: 34dipity/project-template/.github/actions/ci-policy@e9f21b912effcb640f3a718cba59fe628d39880a
       - run: mise x -- just prove-ci
       - name: Recheck candidate source
         if: always()

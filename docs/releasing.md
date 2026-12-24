@@ -74,7 +74,7 @@ Create the GitHub Actions environment `crates-io` with the maintainer as a requi
 Restrict deployments to the `main` branch, permit self-review, and turn off administrator bypass.
 Add the exact pin for `rust-lang/crates-io-auth-action` from the [publication workflow](../.github/workflows/publish-crate.yml) to the repository's selected actions policy.
 
-In the [icalkit crate settings](https://crates.io/crates/icalkit/settings), add a GitHub Trusted Publisher for `P4suta/icalkit`, workflow filename `publish-crate.yml`, and environment `crates-io`.
+In the [icalkit crate settings](https://crates.io/crates/icalkit/settings), add a GitHub Trusted Publisher for `34dipity/icalkit`, workflow filename `publish-crate.yml`, and environment `crates-io`.
 The crate already has the published version that [Trusted Publishing](https://crates.io/docs/trusted-publishing) requires.
 Run the verification operation and approve only its authentication job.
 The auth action exchanges the GitHub identity and revokes the temporary token at job completion.

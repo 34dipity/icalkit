@@ -83,7 +83,7 @@ The opt-in proposal workflow uses a repository-scoped GitHub App installation to
 The repository uses GitHub's [selected actions policy](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository#allowing-select-actions-and-reusable-workflows-to-run) for external action sources.
 The patterns permit `actions/checkout@*`, `jdx/mise-action@*`, and `Swatinem/rust-cache@*`.
 The CodeQL patterns are `github/codeql-action/init@*` and `github/codeql-action/analyze@*`.
-The candidate proof helper pattern is `P4suta/project-template/.github/actions/ci-policy@*`.
+The candidate proof helper pattern is `34dipity/project-template/.github/actions/ci-policy@*`.
 GitHub requires every action to use a full commit SHA.
 Broad permissions for GitHub actions and verified Marketplace creators are off.
 Review the source and update the allowed patterns before adding an action from another repository.

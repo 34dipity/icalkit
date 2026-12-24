@@ -10,7 +10,7 @@
 //!
 //! # Why the answer has three values
 //!
-//! [`ADR 0003`](https://github.com/P4suta/icalkit/blob/main/docs/adr/0003-caller-supplied-time-zones.md) forbids inventing a zone.
+//! [`ADR 0003`](https://github.com/34dipity/icalkit/blob/main/docs/adr/0003-caller-supplied-time-zones.md) forbids inventing a zone.
 //! A floating `DTSTART` compared against a `time-range` has no place on the timeline until something says which zone to read it in, and if the query carried no `CALDAV:timezone` and no source recognizes the `TZID`, nothing does.
 //! An evaluator that answered "no match" there would be reporting an absence it never established — a resource that is in the window would be missing from the `REPORT`, and the client would have no way to tell that from a resource that is genuinely outside it.
 //!

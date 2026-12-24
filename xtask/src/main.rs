@@ -406,7 +406,7 @@ fn repository_automation_violations(documents: &RepositoryDocuments<'_>) -> Vec<
         documents.issue_config,
         &[
             "blank_issues_enabled: false",
-            "https://github.com/P4suta/icalkit/discussions",
+            "https://github.com/34dipity/icalkit/discussions",
             "security/advisories/new",
         ],
         &mut violations,
@@ -432,7 +432,10 @@ fn repository_automation_violations(documents: &RepositoryDocuments<'_>) -> Vec<
     require_markers(
         ".github/CODEOWNERS",
         documents.codeowners,
-        &["/SECURITY.md @P4suta", "/docs/repository-policy.md @P4suta"],
+        &[
+            "/SECURITY.md @34dipity",
+            "/docs/repository-policy.md @34dipity",
+        ],
         &mut violations,
     );
 
@@ -3586,11 +3589,11 @@ name = \"icalkit\"
                      extensions; Renovate",
             feature_request: "name: Design proposal\nlabels: [\"enhancement\"]\nSee SECURITY.md",
             issue_config: "blank_issues_enabled: false\n\
-                           https://github.com/P4suta/icalkit/discussions\n\
+                           https://github.com/34dipity/icalkit/discussions\n\
                            security/advisories/new",
             ci: "mise x -- just check\nci-summary ordinary",
             codeql: "security-extended\nsecurity-events: write",
-            codeowners: "/SECURITY.md @P4suta\n/docs/repository-policy.md @P4suta",
+            codeowners: "/SECURITY.md @34dipity\n/docs/repository-policy.md @34dipity",
         };
         assert_eq!(
             repository_documentation_violations(&valid),

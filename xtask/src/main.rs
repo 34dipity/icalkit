@@ -91,7 +91,7 @@ const PUBLIC_API_DEFAULT: &str = "api/icalkit.default.txt";
 const PUBLIC_API_NO_DEFAULT: &str = "api/icalkit.no-default.txt";
 const PUBLIC_API_TOOLCHAIN: &str = "nightly-2026-07-02";
 const CI_POLICY_ACTION: &str =
-    "P4suta/project-template/.github/actions/ci-policy@ee6265bd944c53097191f97dcb7a6ac678794b43";
+    "34dipity/project-template/.github/actions/ci-policy@e9f21b912effcb640f3a718cba59fe628d39880a";
 
 const GOLDEN_COLUMNS: [&str; 4] = ["code", "meaning", "channel", "milestone"];
 
@@ -4517,15 +4517,16 @@ name = \"icalkit\"
             std::fs::read_to_string(root.join(".github/workflows/candidate.yml")).unwrap();
         let justfile = std::fs::read_to_string(root.join(super::JUSTFILE)).unwrap();
         let hooks = std::fs::read_to_string(root.join("lefthook.yml")).unwrap();
-        let action = "P4suta/project-template/.github/actions/ci-policy@ee6265bd944c53097191f97dcb7a6ac678794b43";
+        let action = "34dipity/project-template/.github/actions/ci-policy@e9f21b912effcb640f3a718cba59fe628d39880a";
         let proof = super::workflow_job(&candidate, "proof").unwrap();
-        assert!(
-            proof.contains(action),
+        assert_eq!(
+            proof.matches(action).count(),
+            1,
             "missing immutable policy helper acquisition"
         );
         let broken = candidate.replace(
             action,
-            "P4suta/project-template/.github/actions/ci-policy@main",
+            "34dipity/project-template/.github/actions/ci-policy@main",
         );
         assert_ne!(
             super::ci_source_violations(&ci, &broken, &justfile, &hooks),

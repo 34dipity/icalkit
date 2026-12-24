@@ -82,4 +82,4 @@ Expect an acknowledgement within seven days.
 Until the first release, security fixes target the current `main` branch only.
 After releases begin, only the latest released series will receive fixes unless a security advisory says otherwise.
 
-[advisories]: https://github.com/P4suta/icalkit/security/advisories/new
+[advisories]: https://github.com/34dipity/icalkit/security/advisories/new

@@ -4,7 +4,7 @@
 
 name = "icalkit"
 summary = "A Rust library for parsing, editing, and querying iCalendar data"
-install = "cargo add icalkit --git https://github.com/P4suta/icalkit.git"
+install = "cargo add icalkit --git https://github.com/34dipity/icalkit.git"
 usage_language = "rust"
 usage = '''
 fn print_event_ids(bytes: &[u8]) -> Result<(), icalkit::Error> {
@@ -23,8 +23,8 @@ license = "MIT OR Apache-2.0"
 
 [[consent]]
 contributor = "Yasunobu"
-evidence = "https://github.com/P4suta/icalkit/commit/6520a02030322988254c58d9554e9a1af5b264c7"
+evidence = "https://github.com/34dipity/icalkit/commit/6520a02030322988254c58d9554e9a1af5b264c7"
 
 [[consent]]
 contributor = "dependabot[bot]"
-evidence = "https://github.com/P4suta/icalkit/commit/0bc8dce4f77e449c2c8e81628994fefd0eb2859e"
+evidence = "https://github.com/34dipity/icalkit/commit/0bc8dce4f77e449c2c8e81628994fefd0eb2859e"

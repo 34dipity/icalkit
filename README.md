@@ -5,7 +5,7 @@ A Rust library for parsing, editing, and querying iCalendar data.
 ## Installation
 
 ```sh
-cargo add icalkit --git https://github.com/P4suta/icalkit.git
+cargo add icalkit --git https://github.com/34dipity/icalkit.git
 ```
 
 ## Usage
@@ -28,8 +28,8 @@ fn print_event_ids(bytes: &[u8]) -> Result<(), icalkit::Error> {
 
 ## Contact
 
-Report bugs and request features in [GitHub Issues](https://github.com/P4suta/icalkit/issues).
-Ask usage questions in [GitHub Discussions](https://github.com/P4suta/icalkit/discussions).
+Report bugs and request features in [GitHub Issues](https://github.com/34dipity/icalkit/issues).
+Ask usage questions in [GitHub Discussions](https://github.com/34dipity/icalkit/discussions).
 For private inquiries or questions about more than one project, email [hi@yasunobu.dev](mailto:hi@yasunobu.dev).
 Follow the [security policy](SECURITY.md) to report a vulnerability.
 

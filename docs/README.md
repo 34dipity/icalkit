@@ -1,6 +1,6 @@
 # Calendar workflows with icalkit
 
-[![CI](https://github.com/P4suta/icalkit/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/P4suta/icalkit/actions/workflows/ci.yml) [![CodeQL](https://github.com/P4suta/icalkit/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/P4suta/icalkit/actions/workflows/codeql.yml)
+[![CI](https://github.com/34dipity/icalkit/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/34dipity/icalkit/actions/workflows/ci.yml) [![CodeQL](https://github.com/34dipity/icalkit/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/34dipity/icalkit/actions/workflows/codeql.yml)
 
 A pure-Rust, sans-I/O calendaring stack for iCalendar, recurrence, time zones, iTIP scheduling, and CalDAV.
 The stack targets RFC 5545 for iCalendar.
@@ -17,7 +17,7 @@ Applications still own HTTP execution, persistence, credentials, current-time in
 Add the dependency from the Git repository before the first crates.io release.
 
 ```sh
-cargo add icalkit --git https://github.com/P4suta/icalkit.git
+cargo add icalkit --git https://github.com/34dipity/icalkit.git
 ```
 
 The normal data flow is explicit:
@@ -261,7 +261,7 @@ Start with [Contributing](../CONTRIBUTING.md) for the TDD workflow and review ru
 The checked [repository policy](repository-policy.md) records the protected-branch, merge, automation, and release posture mirrored in GitHub.
 The [release runbook](releasing.md) describes version proposals and package qualification.
 
-Questions belong in [GitHub Discussions](https://github.com/P4suta/icalkit/discussions).
+Questions belong in [GitHub Discussions](https://github.com/34dipity/icalkit/discussions).
 Report defects and proposals through the structured issue forms.
 Contributors must reduce and anonymize real-client captures before adding them to an issue or the conformance corpus.
 

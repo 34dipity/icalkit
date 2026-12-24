@@ -91,7 +91,7 @@ const PUBLIC_API_DEFAULT: &str = "api/icalkit.default.txt";
 const PUBLIC_API_NO_DEFAULT: &str = "api/icalkit.no-default.txt";
 const PUBLIC_API_TOOLCHAIN: &str = "nightly-2026-07-02";
 const CI_POLICY_ACTION: &str =
-    "P4suta/project-template/.github/actions/ci-policy@ee6265bd944c53097191f97dcb7a6ac678794b43";
+    "34dipity/project-template/.github/actions/ci-policy@e9f21b912effcb640f3a718cba59fe628d39880a";
 
 const GOLDEN_COLUMNS: [&str; 4] = ["code", "meaning", "channel", "milestone"];
 
@@ -406,7 +406,7 @@ fn repository_automation_violations(documents: &RepositoryDocuments<'_>) -> Vec<
         documents.issue_config,
         &[
             "blank_issues_enabled: false",
-            "https://github.com/P4suta/icalkit/discussions",
+            "https://github.com/34dipity/icalkit/discussions",
             "security/advisories/new",
         ],
         &mut violations,
@@ -432,7 +432,10 @@ fn repository_automation_violations(documents: &RepositoryDocuments<'_>) -> Vec<
     require_markers(
         ".github/CODEOWNERS",
         documents.codeowners,
-        &["/SECURITY.md @P4suta", "/docs/repository-policy.md @P4suta"],
+        &[
+            "/SECURITY.md @34dipity",
+            "/docs/repository-policy.md @34dipity",
+        ],
         &mut violations,
     );
 
@@ -3586,11 +3589,11 @@ name = \"icalkit\"
                      extensions; Renovate",
             feature_request: "name: Design proposal\nlabels: [\"enhancement\"]\nSee SECURITY.md",
             issue_config: "blank_issues_enabled: false\n\
-                           https://github.com/P4suta/icalkit/discussions\n\
+                           https://github.com/34dipity/icalkit/discussions\n\
                            security/advisories/new",
             ci: "mise x -- just check\nci-summary ordinary",
             codeql: "security-extended\nsecurity-events: write",
-            codeowners: "/SECURITY.md @P4suta\n/docs/repository-policy.md @P4suta",
+            codeowners: "/SECURITY.md @34dipity\n/docs/repository-policy.md @34dipity",
         };
         assert_eq!(
             repository_documentation_violations(&valid),
@@ -4514,15 +4517,16 @@ name = \"icalkit\"
             std::fs::read_to_string(root.join(".github/workflows/candidate.yml")).unwrap();
         let justfile = std::fs::read_to_string(root.join(super::JUSTFILE)).unwrap();
         let hooks = std::fs::read_to_string(root.join("lefthook.yml")).unwrap();
-        let action = "P4suta/project-template/.github/actions/ci-policy@ee6265bd944c53097191f97dcb7a6ac678794b43";
+        let action = "34dipity/project-template/.github/actions/ci-policy@e9f21b912effcb640f3a718cba59fe628d39880a";
         let proof = super::workflow_job(&candidate, "proof").unwrap();
-        assert!(
-            proof.contains(action),
+        assert_eq!(
+            proof.matches(action).count(),
+            1,
             "missing immutable policy helper acquisition"
         );
         let broken = candidate.replace(
             action,
-            "P4suta/project-template/.github/actions/ci-policy@main",
+            "34dipity/project-template/.github/actions/ci-policy@main",
         );
         assert_ne!(
             super::ci_source_violations(&ci, &broken, &justfile, &hooks),

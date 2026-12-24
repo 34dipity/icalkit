@@ -6,13 +6,13 @@ release.
 
 ## Where to ask
 
-- Use [GitHub Discussions](https://github.com/P4suta/icalkit/discussions) for usage questions,
+- Use [GitHub Discussions](https://github.com/34dipity/icalkit/discussions) for usage questions,
   API exploration, and help reducing a reproducer.
-- Open a [public GitHub issue](https://github.com/P4suta/icalkit/issues/new/choose) for a
+- Open a [public GitHub issue](https://github.com/34dipity/icalkit/issues/new/choose) for a
   reproducible defect, an interoperability disagreement, a documentation problem, or a concrete
   design proposal. Choose the form that matches the report.
 - Report a vulnerability through GitHub's private
-  [security advisory flow](https://github.com/P4suta/icalkit/security/advisories/new). Do not
+  [security advisory flow](https://github.com/34dipity/icalkit/security/advisories/new). Do not
   open a public issue for a panic, hang, unbounded allocation, authorization bypass, or other
   security-sensitive behavior.
 

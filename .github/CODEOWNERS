@@ -1,33 +1,33 @@
 # Default owner for everything.
-* @P4suta
+* @34dipity
 
 # Architecture-affecting files require extra scrutiny.
-/Cargo.toml @P4suta
-/Cargo.lock @P4suta
-/rust-toolchain.toml @P4suta
-/.github/ @P4suta
-/SECURITY.md @P4suta
-/SUPPORT.md @P4suta
-/docs/repository-policy.md @P4suta
+/Cargo.toml @34dipity
+/Cargo.lock @34dipity
+/rust-toolchain.toml @34dipity
+/.github/ @34dipity
+/SECURITY.md @34dipity
+/SUPPORT.md @34dipity
+/docs/repository-policy.md @34dipity
 
 # The frozen decisions. A change here changes what the library is allowed to be.
-/docs/adr/ @P4suta
-/ARCHITECTURE.md @P4suta
+/docs/adr/ @34dipity
+/ARCHITECTURE.md @34dipity
 
 # Preservation lives here, and every layer above assumes it. A model change is where a
 # round trip quietly stops being byte-identical.
-/crates/icalkit/src/internal/core/ @P4suta
+/crates/icalkit/src/internal/core/ @34dipity
 
 # The candidate budget is the only thing standing between a hostile rule and a hang.
-/crates/icalkit/src/internal/recur/ @P4suta
+/crates/icalkit/src/internal/recur/ @34dipity
 
 # Scheduling is a security boundary, not just semantics: this is where an attendee either
 # can or cannot move somebody else's meeting.
-/crates/icalkit/src/internal/itip/ @P4suta
+/crates/icalkit/src/internal/itip/ @34dipity
 
 # A published corpus of real exports carries a privacy obligation that a normal test
 # directory does not.
-/crates/icalkit-conformance/ @P4suta
+/crates/icalkit-conformance/ @34dipity
 
 # The gate that keeps std, a clock, a socket, and a bundled tzdb out of the core.
-/xtask/ @P4suta
+/xtask/ @34dipity
